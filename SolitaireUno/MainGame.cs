@@ -59,7 +59,7 @@ namespace SolitaireUno
             // Add computer players
             while (AllPlayers.Count - 1 < currentGameSettings.NumberOfPlayers)
             {
-                string randomOpponentName = $"{RandomComputerNames[ Random.Shared.Next(RandomComputerNames.Length) ]}";
+                string randomOpponentName = $"{RandomComputerNames[Random.Shared.Next(RandomComputerNames.Length)]}";
 
                 bool playerExists = AllPlayers.Any(player => player.Name.Equals(randomOpponentName, StringComparison.OrdinalIgnoreCase));
 
@@ -87,7 +87,7 @@ namespace SolitaireUno
 
             CurrentState = new GameState
             {
-                CurrentPlayers = [ .. AllPlayers ],
+                CurrentPlayers = [.. AllPlayers],
 
                 PenaltyCards = [
                     new(Suits.Spades, Values.Ace),
@@ -108,7 +108,6 @@ namespace SolitaireUno
                 CurrentDeckSize = GameDeck.Length(),
                 DeckReshuffleCount = GameDeck.ReshuffleCount,
                 DiscardPileCount = GameDeck.DiscardPile.Count,
-
             } ?? throw new InvalidOperationException("The game's state did not render correctly.");
 
             int maxNumberOfCardsToDeal = 20;
@@ -137,7 +136,7 @@ namespace SolitaireUno
 
             int stepsToMove = 1;
 
-            Player currentPlayer = CurrentState.CurrentPlayers[ CurrentState.CurrentTurnIndex ];
+            Player currentPlayer = CurrentState.CurrentPlayers[CurrentState.CurrentTurnIndex];
 
             // Process computer player's turn
             if (currentPlayer is Computer computerPlayer)
@@ -146,18 +145,16 @@ namespace SolitaireUno
 
                 int nextPlayersIndex = GetNextPlayerIndex(CurrentState.CurrentTurnIndex, stepsToMove, CurrentState.PlayDirection, AllPlayers.Count);
 
-                var (message, cardPlayed, successfulDecision) = _computerTurnHandler.HandleTurn(computerPlayer, AllPlayers[ nextPlayersIndex ], CurrentGameSettings, CurrentState);
+                var (message, cardPlayed, successfulDecision) = _computerTurnHandler.HandleTurn(computerPlayer, AllPlayers[nextPlayersIndex], CurrentGameSettings, CurrentState);
                 CurrentState.UIMessage = message;
 
                 int computerHandAmountPostTurn = computerPlayer.Hand.Count;
 
-                // Monitor for stalemate conditions
                 _gameRules.CheckStalemateConditions(cardPlayed, computerHandAmountPreTurn, computerHandAmountPostTurn, CurrentState);
 
                 if (cardPlayed is not null)
                     (CurrentState.UIMessage, stepsToMove) = ProcessTurnResult(cardPlayed, nextPlayersIndex, CurrentState.UIMessage);
 
-                // Advance to next player (skip +1 if previous player was skipped)
                 CurrentState.CurrentTurnIndex = GetNextPlayerIndex(CurrentState.CurrentTurnIndex, stepsToMove, CurrentState.PlayDirection, AllPlayers.Count);
 
                 UpdateGameState(CurrentState);
@@ -171,14 +168,13 @@ namespace SolitaireUno
 
                 int nextPlayersIndex = GetNextPlayerIndex(CurrentState.CurrentTurnIndex, stepsToMove, CurrentState.PlayDirection, AllPlayers.Count);
 
-                var (isSuccessful, message, cardPlayed) = _playerTurnHandler.HandleTurn(playerDecision, AllPlayers[ nextPlayersIndex ], CurrentGameSettings, CurrentState);
+                var (isSuccessful, message, cardPlayed) = _playerTurnHandler.HandleTurn(playerDecision, AllPlayers[nextPlayersIndex], CurrentGameSettings, CurrentState);
                 CurrentState.UIMessage = message;
 
                 int playerHandAmountPostTurn = currentPlayer.Hand.Count;
 
                 if (isSuccessful)
                 {
-                    // Monitor for stalemate conditions
                     _gameRules.CheckStalemateConditions(cardPlayed, playerHandAmountPreTurn, playerHandAmountPostTurn, CurrentState);
 
                     if (cardPlayed is not null)
@@ -204,7 +200,7 @@ namespace SolitaireUno
             if (CurrentState is null)
                 throw new InvalidOperationException("The game's state did not render correctly.");
 
-            var (potentialPlayMessage, targetSkipped, isDirectionReversed) = SpecialEffectHandler.ApplyEffect(cardPlayed, false, GameDeck, AllPlayers[ nextPlayersIndex ], AllPlayers.Count, CurrentState);
+            var (potentialPlayMessage, targetSkipped, isDirectionReversed) = SpecialEffectHandler.ApplyEffect(cardPlayed, false, GameDeck, AllPlayers[nextPlayersIndex], AllPlayers.Count, CurrentState);
 
             string updatedMessage = currentMessage;
 
@@ -241,8 +237,6 @@ namespace SolitaireUno
 
             currentGameState.UIMessage = currentGameState.UIMessage;
         }
-
-
 
         /// <summary>
         /// Retrieves the next player's index determined on the games current <paramref name="direction"/>

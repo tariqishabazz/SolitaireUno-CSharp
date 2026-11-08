@@ -13,17 +13,12 @@ namespace SolitaireUno
         /// <returns>The number of penalty cards to apply (0 when none, random 1-5 when matched).</returns>
         public static int GetPenaltyCount(Card dealtCard, GameState gameState)
         {
-            if (dealtCard is not RegularCard regularCard)
-                return 0;
-
-            if (gameState.PenaltyCards is null || gameState.PenaltyCards.Count == 0)
+            if (dealtCard is not RegularCard regularCard || (gameState.PenaltyCards is null || gameState.PenaltyCards.Count == 0))
                 return 0;
 
             foreach (RegularCard penaltyCard in gameState.PenaltyCards)
-            {
                 if (regularCard.IsEqual(penaltyCard))
                     return Random.Shared.Next(1, 6);
-            }
 
             return 0;
         }
@@ -36,10 +31,7 @@ namespace SolitaireUno
         /// <returns>True if the card matches a penalty card; otherwise false.</returns>
         public static bool IsPenaltyCard(Card card, GameState gameState)
         {
-            if (card is not RegularCard regularCard)
-                return false;
-
-            if (gameState.PenaltyCards is null || gameState.PenaltyCards.Count == 0)
+            if (card is not RegularCard regularCard || (gameState.PenaltyCards is null || gameState.PenaltyCards.Count == 0))
                 return false;
 
             return gameState.PenaltyCards.Any(penaltyCard => regularCard.IsEqual(penaltyCard));

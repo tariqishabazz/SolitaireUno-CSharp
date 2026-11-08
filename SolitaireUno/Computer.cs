@@ -50,13 +50,11 @@ namespace SolitaireUno
                 }
 
                 int randomIndex = Random.Shared.Next(totalValidMoves);
-                return randomIndex < regularMoves.Count ? regularMoves[ randomIndex ] : specialMoves[ randomIndex - regularMoves.Count ];
+                return randomIndex < regularMoves.Count ? regularMoves[randomIndex] : specialMoves[randomIndex - regularMoves.Count];
             }
 
-            // Calculate panic threshold based on difficulty
             int panicThreshold = currentGameSettings.Difficulty == GameDifficulty.Hard ? 4 : 7;
 
-            // If deck is running low, prioritize penalty cards
             if (currentGameState.CurrentDeckSize <= 10 && specialMoves.Count > 0)
             {
                 Card? fallbackSpecial = null;
@@ -80,19 +78,19 @@ namespace SolitaireUno
             {
                 if (specialMoves.Count == 0)
                     if (regularMoves.Count > 0)
-                        return regularMoves[ Random.Shared.Next(regularMoves.Count) ];
+                        return regularMoves[Random.Shared.Next(regularMoves.Count)];
 
-                if (totalValidMoves == 1 && specialMoves[ 0 ] is SpecialCard special && special.CardType == TypeOfSpecialCard.Skip)
+                if (totalValidMoves == 1 && specialMoves[0] is SpecialCard special && special.CardType == TypeOfSpecialCard.Skip)
                     return special;
 
-                return specialMoves[ Random.Shared.Next(specialMoves.Count) ];
+                return specialMoves[Random.Shared.Next(specialMoves.Count)];
             }
 
             // Otherwise, make a random valid move
             if (regularMoves.Count > 0)
-                return regularMoves[ Random.Shared.Next(regularMoves.Count) ];
+                return regularMoves[Random.Shared.Next(regularMoves.Count)];
 
-            return specialMoves[ Random.Shared.Next(specialMoves.Count) ];
+            return specialMoves[Random.Shared.Next(specialMoves.Count)];
         }
     }
 }

@@ -9,12 +9,13 @@ namespace SolitaireUno
         {
             var deck = new Deck(currentGameMode);
             InsertPenaltyCards(deck.GameDeck);
+
             return deck;
         }
 
         public static void InsertPenaltyCards(List<Card> gameDeck)
         {
-            List<RegularCard> penaltyCards = [ new(Suits.Spades, Values.Queen), new(Suits.Spades, Values.Ace) ];
+            List<RegularCard> penaltyCards = [new(Suits.Spades, Values.Queen), new(Suits.Spades, Values.Ace)];
 
             gameDeck.RemoveAll(card => card is RegularCard regularCard && penaltyCards.Any(penaltyCard => regularCard.IsEqual(penaltyCard)));
 

@@ -49,8 +49,8 @@ namespace SolitaireUno
             {
                 if (deck.Length() > 0 || (deck.Length() == 0 && (deck.ReshuffleCount < maxReshufflesGranted)))
                     return (false, "The deck still has cards or can be reshuffled!\n Either pick up or play!", null);
-                else
-                    return (true, "You decided to pass!", null);
+
+                return (true, "You decided to pass!", null);
             }
 
             // Player wants to pick up a card
@@ -58,8 +58,8 @@ namespace SolitaireUno
             {
                 if (deck.Length() > 0 || (deck.Length() == 0 && (deck.ReshuffleCount < maxReshufflesGranted)))
                     return HandlePickup(currentGameState);
-                else
-                    return (false, "The deck is empty and has been reshuffled! You can't pick up, you must pass or play!", null);
+
+                return (false, "The deck is empty and has been reshuffled! You can't pick up, you must pass or play!", null);
             }
 
             // Validate the player's card choice
@@ -71,20 +71,16 @@ namespace SolitaireUno
             // Play the card and update game state
             player.PlayCard(validCard);
             deck.AddToDiscardPile(validCard);
-
             currentGameState.VisualCard = validCard;
 
             if (validCard is RegularCard)
                 currentGameState.LogicCard = validCard;
 
             if (validCard is SpecialCard specialCard && specialCard.CardType == TypeOfSpecialCard.Skip)
-            {
                 return (sucessfulMove: true, message: $"You played: {validCard} and skipped {nextPlayer.Name}!", playedCard: validCard);
-            }
+
             else if ((validCard is SpecialCard specialCard2 && specialCard2.CardType == TypeOfSpecialCard.DrawFour) || (validCard is SpecialCard specialCard3 && specialCard3.CardType == TypeOfSpecialCard.DrawTwo))
-            {
                 return (true, $"You played: {validCard}, so {nextPlayer.Name} had to draw!", validCard);
-            }
 
             return (true, $" You played: {validCard}!", validCard);
         }

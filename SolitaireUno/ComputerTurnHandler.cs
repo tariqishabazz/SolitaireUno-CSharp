@@ -34,12 +34,11 @@ namespace SolitaireUno
                 if (currentComputerPlayer.Hand.Count > 7)
                     return (message: $"{currentComputerPlayer.Name} decided to pass!", playedCard: null, successfulMove: true);
 
-
                 Card potentialDiscard = _deck.ReverseDiscard()!;
 
                 if (_deck.DiscardPile.TryPeek(out Card? potentialFutureVisualCard))
                 {
-                    Card potentialFutureLogicCard = _deck.DiscardPile.FirstOrDefault(card => card is RegularCard) ?? potentialFutureVisualCard;
+                    Card? potentialFutureLogicCard = _deck.DiscardPile.FirstOrDefault(card => card is RegularCard);
 
                     GameState temporaryLookAheadState = new GameState
                     {
@@ -58,14 +57,11 @@ namespace SolitaireUno
                         return (message: $"Reverse Reverse! {currentComputerPlayer.Name} pulled a card, showing the {currentGameState.LogicCard}", playedCard: null, successfulMove: true);
                     }
 
-
                     _deck.AddToDiscardPile(potentialDiscard);
                 }
                 return (message: $"{currentComputerPlayer.Name} decided to pass!", playedCard: null, successfulMove: true);
             }
 
-
-            // Computer has valid play available
             currentGameState.VisualCard = potentialComputerPlay;
 
             if (potentialComputerPlay is RegularCard)
@@ -97,7 +93,6 @@ namespace SolitaireUno
 
             return (message: $"{currentComputerPlayer.Name} decided to play: {potentialComputerPlay}!", playedCard: potentialComputerPlay, successfulMove: true);
         }
-
 
         /// <summary>
         /// Handles the logic for a computer player to pick up a card in non-both game modes, applying any penalty cards

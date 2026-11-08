@@ -37,20 +37,15 @@ namespace SolitaireUno
         private void InitializeStandardDeck()
         {
             foreach (Values value in Enum.GetValues<Values>())
-            {
                 foreach (Suits suit in Enum.GetValues<Suits>())
-                {
                     _gameDeck.Add(new RegularCard(suit, value));
-                }
-            }
 
             foreach (TypeOfSpecialCard specialCard in Enum.GetValues<TypeOfSpecialCard>())
             {
                 _gameDeck.Add(new SpecialCard(specialCard));
+
                 for (int i = 0; i < _additionalSpecialCards; i++)
-                {
                     _gameDeck.Add(new SpecialCard(specialCard));
-                }
             }
         }
 
@@ -61,7 +56,7 @@ namespace SolitaireUno
             for (int i = _gameDeck.Count - 1; i > 0; i--)
             {
                 int randomIndex = _random.Next(i + 1);
-                (_gameDeck[ randomIndex ], _gameDeck[ i ]) = (_gameDeck[ i ], _gameDeck[ randomIndex ]);
+                (_gameDeck[randomIndex], _gameDeck[i]) = (_gameDeck[i], _gameDeck[randomIndex]);
             }
         }
 
@@ -73,8 +68,9 @@ namespace SolitaireUno
 
             if (_gameDeck.Count > 0)
             {
-                Card dealt = _gameDeck[ 0 ];
+                Card dealt = _gameDeck[0];
                 _gameDeck.RemoveAt(0);
+
                 return dealt;
             }
 

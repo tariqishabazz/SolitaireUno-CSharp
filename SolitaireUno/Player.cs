@@ -16,27 +16,21 @@ namespace SolitaireUno
     /// </summary>
     public class Player()
     {
-        readonly private List<Card> _hand = [];
+        private readonly List<Card> _hand = [];
         public List<Card> Hand { get => _hand; }
 
-        public required string Name { get; init; }
+        public string Name { get; init; }
 
         /// <summary>
         /// Adds a card to the player's hand.
         /// </summary>
         /// <param name="card">The card to pick up.</param>
-        public void PickupCard(Card card)
-        {
-            _hand.Add(card);
-        }
+        public void PickupCard(Card card) => _hand.Add(card);
 
         /// <summary>
         /// Removes a card from the player's hand, representing play.
         /// </summary>
         /// <param name="card">The card to play.</param>
-        public void PlayCard(Card card)
-        {
-            _hand.Remove(card);
-        }
+        public void PlayCard(Card card) => _hand.Remove(card);
     }
 }

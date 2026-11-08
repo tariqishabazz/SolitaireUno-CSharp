@@ -61,8 +61,8 @@ namespace SolitaireUno
         {
             if (player is Computer)
                 return $" During the draw, {player.Name} picked up the {drewCard}. Along with the normal draw, they will receive {penaltyCount} additional card(s).";
-            else
-                return $" During the draw, you picked up the {drewCard}. Along with the normal draw, you will receive {penaltyCount} additional card(s).";
+
+            return $" During the draw, you picked up the {drewCard}. Along with the normal draw, you will receive {penaltyCount} additional card(s).";
         }
     }
 }

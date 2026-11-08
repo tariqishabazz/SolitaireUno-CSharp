@@ -34,7 +34,7 @@ namespace SolitaireUno
         /// <summary>
         /// Determines if leapfrog mode should be active based on current conditions.
         /// </summary>
-        private bool ShouldActivateLeapFrog(GameState gameState, int maxReshuffles)
+        private static bool ShouldActivateLeapFrog(GameState gameState, int maxReshuffles)
         {
             int reshuffleLimit = maxReshuffles;
             bool hitReshuffleLimit = reshuffleLimit == maxReshuffles;
@@ -46,6 +46,6 @@ namespace SolitaireUno
         /// <summary>
         /// Gets the maximum number of times the deck can be reshuffled based on game mode.
         /// </summary>
-        public int GetMaxReshuffles(GameMode mode) => mode == GameMode.Both ? 2 : 1;
+        public static int GetMaxReshuffles(GameMode mode) => mode == GameMode.Both ? 2 : 1;
     }
 }
